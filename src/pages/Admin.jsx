@@ -10,24 +10,25 @@ function Admin() {
   const [changingActive, setChangingActive] = useState(false)
 
   async function loadUsers() {
-    setLoading(true)
 
-    const response = await getUsers()
+  setLoading(true)
+  
+    try {
+      const response = await getUsers()
 
-    console.log('Users status:', response.status)
-
-    if (response.ok) {
-      const data = await response.json()
-
-      console.log('Users:', data)
-
-      setUsers(data)
-      setError('')
-    } else {
-      setError(getErrorMessage(response.status))
+      if (response.ok) {
+        const data = await response.json()
+        setUsers(Array.isArray(data?.items) ? data.items : [])
+        setError('')
+      } else {
+        setError(getErrorMessage(response.status))
+      }
+    } catch (err) {
+      console.error(err)
+      setError('No se pudo conectar con el servidor.')
+    } finally {
+      setLoading(false)
     }
-
-    setLoading(false)
   }
 
   async function handlePromote(id) {

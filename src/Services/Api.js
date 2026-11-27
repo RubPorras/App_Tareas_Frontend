@@ -1,7 +1,9 @@
 import { getToken } from './Auth'
 
-
-const API_URL = 'http://localhost:8080'
+//Url of the backend API (local)
+//const API_URL = 'http://localhost:8080'
+//Url of the backend API (production)
+const API_URL = 'https://app-tareas-backend.onrender.com'
 
 async function apiRequest(endpoint, options = {}) {
   const token = getToken()

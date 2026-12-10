@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import {  getUsers, getErrorMessage, promoteUser, demoteUser, toggleUserActive } from '../Services/Api'
 import UserCard from '../components/UserCard'
+import { Link } from 'react-router-dom'
 
 function Admin() {
   const [users, setUsers] = useState([])
@@ -87,14 +88,22 @@ function Admin() {
   }, [])
 
   return (
-    <div className="p-6">
-      <h1 className="text-3xl font-bold">
-        Administración
-      </h1>
+    <div className="flex items-start justify-between">
+      <div>
+        <h1 className="text-3xl font-bold">
+          Administración
+        </h1>
 
-      <p className="mt-2 text-gray-600">
-        Panel de administración.
-      </p>
+        <p className="mt-2 text-gray-600">
+          Panel de administración.
+        </p>
+      </div>
+
+      <Link
+        to="/register"
+        className="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">
+        Crear usuario
+      </Link>
 
       {error && (
         <div className="mt-4 rounded-md bg-red-100 p-3 text-red-700">

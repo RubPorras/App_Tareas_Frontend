@@ -1,7 +1,10 @@
 import { getToken } from './Auth'
 
+//localhost
+//const API_URL = 'http://localhost:8080'
 
-const API_URL = 'http://localhost:5282'
+//render
+const API_URL = 'https://app-tareas-frontend.onrender.com'
 
 async function apiRequest(endpoint, options = {}) {
   const token = getToken()
@@ -81,6 +84,13 @@ export function getErrorMessage(status) {
 
 export async function getUsers() {
   return apiRequest('/api/users')
+}
+
+export function createUser(userData) {
+  return apiRequest('/api/users', {
+    method: 'POST',
+    body: JSON.stringify(userData),
+  })
 }
 
 export async function promoteUser(id) {

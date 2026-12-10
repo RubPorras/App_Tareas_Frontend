@@ -5,6 +5,7 @@ import Tasks from './pages/Tasks'
 import ProtectedRoute from './components/ProtectedRoute'
 import Layout from './components/Layout'
 import Admin from './pages/Admin'
+import Register from './pages/Register'
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/tasks" element={ <ProtectedRoute> <Tasks /> </ProtectedRoute> } />
         <Route path="/admin" element={ <ProtectedRoute requiredRole="Admin"> <Admin /> </ProtectedRoute> } />
+        <Route path="/register" element={<Register />} />
       </Routes>
     </Layout>
   )
